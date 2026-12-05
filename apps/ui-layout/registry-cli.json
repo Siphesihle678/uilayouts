@@ -4,6 +4,56 @@
   "homepage": "https://www.ui-layouts.com",
   "items": [
     {
+      "name": "iphone-duo",
+      "type": "registry:component",
+      "title": "iPhone Duo",
+      "description": "A folding iPhone Duo with the original wallpaper, projected screen content, and progressive blur.",
+      "dependencies": [
+        "three@0.186.0",
+        "clsx",
+        "tailwind-merge",
+        "@types/three@0.183.1"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "./components/ui/iphone-duo.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "./public/iphone-duo/NOTICE.txt",
+          "type": "registry:file",
+          "target": "public/iphone-duo/NOTICE.txt"
+        },
+        {
+          "path": "./scripts/prepare-iphone-duo-assets.py",
+          "type": "registry:file",
+          "target": "scripts/prepare-iphone-duo-assets.py"
+        },
+        {
+          "path": "./public/iphone-duo/posters/wallpaper-open.svg",
+          "type": "registry:file",
+          "target": "public/iphone-duo/posters/wallpaper-open.svg"
+        },
+        {
+          "path": "./public/iphone-duo/posters/wallpaper-closed.svg",
+          "type": "registry:file",
+          "target": "public/iphone-duo/posters/wallpaper-closed.svg"
+        },
+        {
+          "path": "./public/iphone-duo/posters/launcher-open.svg",
+          "type": "registry:file",
+          "target": "public/iphone-duo/posters/launcher-open.svg"
+        },
+        {
+          "path": "./public/iphone-duo/posters/launcher-closed.svg",
+          "type": "registry:file",
+          "target": "public/iphone-duo/posters/launcher-closed.svg"
+        }
+      ]
+    },
+    {
       "name": "btn-bg-shine",
       "type": "registry:component",
       "devDependencies": [],
@@ -401,13 +451,40 @@
     {
       "name": "liquid-glass",
       "type": "registry:component",
+      "title": "Liquid Glass",
+      "description": "A glass surface that bends the image behind its rounded edges.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge"
+      ],
       "devDependencies": [],
-      "dependencies": ["motion"],
       "registryDependencies": [],
       "files": [
         {
           "path": "./components/ui/liquid-glass.tsx",
-          "type": "registry:component"
+          "type": "registry:ui",
+          "target": "components/uilayouts/liquid-glass.tsx"
+        }
+      ]
+    },
+    {
+      "name": "glassmorphism",
+      "type": "registry:component",
+      "title": "Glassmorphism",
+      "description": "A frosted glass panel with adjustable blur, highlights, drag and expansion.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "./components/ui/glassmorphism.tsx",
+          "type": "registry:ui",
+          "target": "components/uilayouts/glassmorphism.tsx"
         }
       ]
     },
@@ -713,7 +790,7 @@
       "name": "mousetrail",
       "type": "registry:component",
       "devDependencies": [],
-      "dependencies": [],
+      "dependencies": ["tailwind-merge"],
       "registryDependencies": [],
       "files": [
         {

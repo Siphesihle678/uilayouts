@@ -4,10 +4,18 @@ import type { DocsCategoryKey, DocsFileRef, DocsNavigationCategory } from '../ty
 
 export const DocsNavigationCategories: DocsNavigationCategory[] = [
   {
+    href: '/components/iphone-duo',
+    name: 'iPhone Duo',
+    key: DOCS_CATEGORY_KEY['iphone-duo'],
+    group: DOCS_CATEGORY_GROUP.AppleUI,
+    new: true,
+    tags: ['iphone', 'foldable', 'threejs', '3d', 'device', 'mockup'],
+  },
+  {
     href: '/components/mac-genie',
     name: 'Mac-Genie',
     key: DOCS_CATEGORY_KEY['mac-genie'],
-    group: DOCS_CATEGORY_GROUP.VisualEffects,
+    group: DOCS_CATEGORY_GROUP.AppleUI,
     new: true,
     tags: [
       'Mac-Genie',
@@ -25,24 +33,18 @@ export const DocsNavigationCategories: DocsNavigationCategory[] = [
     ],
   },
   {
+    href: '/components/glassmorphism',
+    name: 'Glassmorphism',
+    key: DOCS_CATEGORY_KEY.glassmorphism,
+    group: DOCS_CATEGORY_GROUP.AppleUI,
+    tags: ['glassmorphism', 'frosted glass', 'sidebar', 'weather', 'mobile icons', 'notification'],
+  },
+  {
     href: '/components/liquid-glass',
-    name: 'Liquid-Glass',
+    name: 'Liquid Glass',
     key: DOCS_CATEGORY_KEY['liquid-glass'],
-    group: DOCS_CATEGORY_GROUP.VisualEffects,
-    tags: [
-      'Liquid-Glass',
-      'liquid glass',
-      'liquid glass component',
-      'liquid glass card',
-      'liquid glass weather',
-      'liquid glass weather component',
-      'liquid glass notification',
-      'liquid glass notification component',
-      'liquid glass mobile icons',
-      'liquid glass mobile icons component',
-      'liquid glass sidebar menu',
-      'liquid glass sidebar menu component',
-    ],
+    group: DOCS_CATEGORY_GROUP.AppleUI,
+    tags: ['liquid glass', 'refraction', 'logo lens', 'tide card', 'landscape icons', 'photo controls'],
   },
   {
     href: '/components/swapy',
@@ -148,7 +150,7 @@ export const DocsNavigationCategories: DocsNavigationCategory[] = [
     href: '/components/blur-vignette',
     name: 'Blur Vignette',
     key: DOCS_CATEGORY_KEY['blur-vignette'],
-    group: DOCS_CATEGORY_GROUP.VisualEffects,
+    group: DOCS_CATEGORY_GROUP.AppleUI,
     tags: [
       'blur-sm',
       'vignette',
@@ -961,7 +963,7 @@ export const DocsNavigationCategories: DocsNavigationCategory[] = [
   },
   {
     href: '/components/code-tabs-mdx',
-    name: 'Code Tabs MDX',
+    name: 'MDX Code Tabs',
     key: DOCS_CATEGORY_KEY['code-tabs-mdx'],
     group: DOCS_CATEGORY_GROUP.Code,
     new: true,
@@ -979,7 +981,7 @@ export const DocsNavigationCategories: DocsNavigationCategory[] = [
   },
   {
     href: '/components/code-tabs',
-    name: 'Code Tabs',
+    name: 'React Code Tabs',
     key: DOCS_CATEGORY_KEY['code-tabs'],
     group: DOCS_CATEGORY_GROUP.Code,
     new: true,
@@ -1011,6 +1013,8 @@ export interface IAllComponents {
   tags: string[];
   iframe?: boolean;
   center?: boolean;
+  /** Expand a single surface root to the Labs canvas; leave cards and fragments intrinsic. */
+  labsLayout?: 'fill';
   href: string;
   slug: string;
   title: string;
@@ -1028,85 +1032,186 @@ export type ComponentMeta = {
   tags: string[];
 };
 
+const imageTrailPreviews = [
+  { variant: 'cursor-trailer', name: 'clay-stickers', title: 'Cursor Trailer' },
+  { variant: 'image-shrink', name: 'shrink-away', title: 'Shrink Away' },
+  { variant: 'image-bloom', name: 'bloom-out', title: 'Bloom Out' },
+  { variant: 'image-fall', name: 'gravity-drop', title: 'Gravity Drop' },
+  { variant: 'motion-classic', name: 'classic', title: 'Classic' },
+  { variant: 'motion-innerscape', name: 'innerscape', title: 'Innerscape' },
+] as const;
+
+// Use the site's local artwork in previews. Installed examples default to the hosted artwork.
+function liquidGlassPreview(load: () => Promise<{
+  default: React.ComponentType<{ assetBase?: string }>;
+}>) {
+  return React.lazy(async () => {
+    const { default: Demo } = await load();
+    return { default: () => React.createElement(Demo, { assetBase: '/image-effects' }) };
+  });
+}
+
 export const AllComponents: IAllComponents[] = [
   {
-    category: DOCS_CATEGORY_KEY['liquid-glass'],
-    title: humanize(COMPONENT_KEYS.LIQUID_GLASS_SIDEBAR_MENU),
-    slug: 'liquid-glass/sidebar-menu',
-    description: 'LIQUID GLASS SIDEBAR MENU component with liquid-like animations',
-    href: '/components/liquid-glass',
-    componentName: COMPONENT_KEYS.LIQUID_GLASS_SIDEBAR_MENU,
-    filesrc: require('../registry/components/liquid-glass/sidebar-menu.tsx?raw'),
-    iframeSrc: 'live-components/liquid-glass-sidebar-menu',
-    componentSrc: React.lazy(() => import('@/registry/components/liquid-glass/sidebar-menu')),
-    tags: [
-      'liquid-glass',
-      'liquid glass',
-      'liquid glass component',
-      'reactjs liquid glass components',
-      'nextjs liquid glass components',
+    category: DOCS_CATEGORY_KEY['iphone-duo'],
+    componentName: COMPONENT_KEYS.IPHONE_DUO_DEMO,
+    componentSrc: React.lazy(() => import('@/registry/components/iphone-duo/iphone-duo-demo')),
+    title: 'iPhone Duo',
+    href: '/components/iphone-duo',
+    slug: 'iphone-duo',
+    description: 'A folding 3D iPhone with projected screen content and progressive blur.',
+    filesrc: require('../registry/components/iphone-duo/iphone-duo-demo.tsx?raw'),
+    filesArray: [
+      { name: 'iphone-duo-demo.tsx', filesrc: require('../registry/components/iphone-duo/iphone-duo-demo.tsx?raw') },
+      { name: 'iphone-duo.tsx', filesrc: require('../components/ui/iphone-duo.tsx?raw') },
     ],
+    iframeSrc: 'live-components/iphone-duo-demo',
+    tags: ['iphone', 'foldable', 'threejs', '3d'],
   },
-
+  {
+    category: DOCS_CATEGORY_KEY['iphone-duo'],
+    componentName: COMPONENT_KEYS.IPHONE_DUO_SLIDER,
+    componentSrc: React.lazy(() => import('@/registry/components/iphone-duo/iphone-duo-slider')),
+    title: 'iPhone Duo Slider',
+    href: '/components/iphone-duo',
+    slug: 'iphone-duo-slider',
+    description: 'A folding 3D iPhone with projected screen content and progressive blur.',
+    filesrc: require('../registry/components/iphone-duo/iphone-duo-slider.tsx?raw'),
+    filesArray: [
+      { name: 'iphone-duo-slider.tsx', filesrc: require('../registry/components/iphone-duo/iphone-duo-slider.tsx?raw') },
+      { name: 'iphone-duo.tsx', filesrc: require('../components/ui/iphone-duo.tsx?raw') },
+    ],
+    iframeSrc: 'live-components/iphone-duo-slider',
+    tags: ['iphone', 'foldable', 'threejs', '3d'],
+  },
   {
     category: 'liquid-glass',
-    title: humanize(COMPONENT_KEYS.LIQUID_GLASS_MOBILE_ICONS),
-    slug: 'liquid-glass/mobile-icons',
-    description: 'LIQUID GLASS MOBILE ICONS component with liquid-like animations',
+    title: 'Logo lens',
+    slug: 'liquid-glass/logo-lens',
+    description: 'A movable glass lens over a logo.',
     href: '/components/liquid-glass',
-    componentName: COMPONENT_KEYS.LIQUID_GLASS_MOBILE_ICONS,
-    filesrc: require('../registry/components/liquid-glass/mobile-icons-liquid.tsx?raw'),
-    iframeSrc: 'live-components/liquid-glass-mobile-icons',
-    componentSrc: React.lazy(
-      () => import('@/registry/components/liquid-glass/mobile-icons-liquid')
-    ),
-    tags: [
-      'liquid-glass',
-      'liquid glass',
-      'liquid glass component',
-      'reactjs liquid glass components',
-      'nextjs liquid glass components',
+    componentName: 'liquid-glass-logo-lens',
+    filesrc: require('../registry/components/liquid-glass/logo-lens.tsx?raw'),
+    filesArray: [
+      { name: 'logo-lens.tsx', filesrc: require('../registry/components/liquid-glass/logo-lens.tsx?raw') },
+      { name: 'liquid-glass.tsx', filesrc: require('../components/ui/liquid-glass.tsx?raw') },
     ],
+    iframeSrc: 'live-components/liquid-glass-logo-lens',
+    componentSrc: liquidGlassPreview(() => import('@/registry/components/liquid-glass/logo-lens')),
+    tags: ['liquid glass', 'controls'],
   },
-
   {
     category: 'liquid-glass',
-    title: humanize(COMPONENT_KEYS.LIQUID_GLASS_WEATHER),
-    slug: 'liquid-glass/weather',
-    description: 'LIQUID GLASS WEATHER component with liquid-like animations',
+    title: 'Tide card',
+    slug: 'liquid-glass/tide-card',
+    description: 'A tide card with a refractive glass surface.',
     href: '/components/liquid-glass',
-    componentName: COMPONENT_KEYS.LIQUID_GLASS_WEATHER,
-    filesrc: require('../registry/components/liquid-glass/weather-liquid.tsx?raw'),
-    iframeSrc: 'live-components/liquid-glass-weather',
-    componentSrc: React.lazy(() => import('@/registry/components/liquid-glass/weather-liquid')),
-    tags: [
-      'liquid-glass',
-      'liquid glass',
-      'liquid glass component',
-      'reactjs liquid glass components',
-      'nextjs liquid glass components',
+    componentName: 'liquid-glass-tide-card',
+    filesrc: require('../registry/components/liquid-glass/tide-card.tsx?raw'),
+    filesArray: [
+      { name: 'tide-card.tsx', filesrc: require('../registry/components/liquid-glass/tide-card.tsx?raw') },
+      { name: 'liquid-glass.tsx', filesrc: require('../components/ui/liquid-glass.tsx?raw') },
     ],
+    iframeSrc: 'live-components/liquid-glass-tide-card',
+    componentSrc: liquidGlassPreview(() => import('@/registry/components/liquid-glass/tide-card')),
+    tags: ['liquid glass', 'controls'],
   },
-
   {
     category: 'liquid-glass',
-    title: humanize(COMPONENT_KEYS.LIQUID_GLASS_NOTIFICATION),
-    slug: 'liquid-glass/notification',
-    description: 'LIQUID GLASS NOTIFICATION component with liquid-like animations',
+    title: 'Landscape icons',
+    slug: 'liquid-glass/landscape-icons',
+    description: 'Landscape icons built with Liquid Glass.',
     href: '/components/liquid-glass',
-    componentName: COMPONENT_KEYS.LIQUID_GLASS_NOTIFICATION,
-    filesrc: require('../registry/components/liquid-glass/notification.tsx?raw'),
-    iframeSrc: 'live-components/liquid-glass-notification',
-    componentSrc: React.lazy(() => import('@/registry/components/liquid-glass/notification')),
-    tags: [
-      'liquid-glass',
-      'liquid glass',
-      'liquid glass component',
-      'reactjs liquid glass components',
-      'nextjs liquid glass components',
+    componentName: 'liquid-glass-landscape-icons',
+    filesrc: require('../registry/components/liquid-glass/landscape-icons.tsx?raw'),
+    filesArray: [
+      { name: 'landscape-icons.tsx', filesrc: require('../registry/components/liquid-glass/landscape-icons.tsx?raw') },
+      { name: 'liquid-glass.tsx', filesrc: require('../components/ui/liquid-glass.tsx?raw') },
     ],
+    iframeSrc: 'live-components/liquid-glass-landscape-icons',
+    componentSrc: liquidGlassPreview(() => import('@/registry/components/liquid-glass/landscape-icons')),
+    tags: ['liquid glass', 'controls'],
   },
-
+  {
+    category: 'liquid-glass',
+    title: 'Photo controls',
+    slug: 'liquid-glass/photo-controls',
+    description: 'Photo controls built with Liquid Glass.',
+    href: '/components/liquid-glass',
+    componentName: 'liquid-glass-photo-controls',
+    filesrc: require('../registry/components/liquid-glass/photo-controls.tsx?raw'),
+    filesArray: [
+      { name: 'photo-controls.tsx', filesrc: require('../registry/components/liquid-glass/photo-controls.tsx?raw') },
+      { name: 'liquid-glass.tsx', filesrc: require('../components/ui/liquid-glass.tsx?raw') },
+    ],
+    iframeSrc: 'live-components/liquid-glass-photo-controls',
+    componentSrc: liquidGlassPreview(() => import('@/registry/components/liquid-glass/photo-controls')),
+    tags: ['liquid glass', 'controls'],
+  },
+  {
+    category: 'glassmorphism',
+    title: 'Sidebar menu',
+    slug: 'glassmorphism/sidebar-menu',
+    description: 'Sidebar menu with frosted Glassmorphism panels.',
+    href: '/components/glassmorphism',
+    componentName: COMPONENT_KEYS.GLASSMORPHISM_SIDEBAR_MENU,
+    filesrc: require('../registry/components/glassmorphism/sidebar-menu.tsx?raw'),
+    filesArray: [
+      { name: 'sidebar-menu.tsx', filesrc: require('../registry/components/glassmorphism/sidebar-menu.tsx?raw') },
+      { name: 'glassmorphism.tsx', filesrc: require('../components/ui/glassmorphism.tsx?raw') },
+    ],
+    iframeSrc: 'live-components/glassmorphism-sidebar-menu',
+    componentSrc: React.lazy(() => import('@/registry/components/glassmorphism/sidebar-menu')),
+    tags: ['glassmorphism', 'frosted glass'],
+  },
+  {
+    category: 'glassmorphism',
+    title: 'Mobile icons',
+    slug: 'glassmorphism/mobile-icons',
+    description: 'Mobile icons with frosted Glassmorphism panels.',
+    href: '/components/glassmorphism',
+    componentName: COMPONENT_KEYS.GLASSMORPHISM_MOBILE_ICONS,
+    filesrc: require('../registry/components/glassmorphism/mobile-icons.tsx?raw'),
+    filesArray: [
+      { name: 'mobile-icons.tsx', filesrc: require('../registry/components/glassmorphism/mobile-icons.tsx?raw') },
+      { name: 'glassmorphism.tsx', filesrc: require('../components/ui/glassmorphism.tsx?raw') },
+    ],
+    iframeSrc: 'live-components/glassmorphism-mobile-icons',
+    componentSrc: React.lazy(() => import('@/registry/components/glassmorphism/mobile-icons')),
+    tags: ['glassmorphism', 'frosted glass'],
+  },
+  {
+    category: 'glassmorphism',
+    title: 'Weather',
+    slug: 'glassmorphism/weather',
+    description: 'Weather with frosted Glassmorphism panels.',
+    href: '/components/glassmorphism',
+    componentName: COMPONENT_KEYS.GLASSMORPHISM_WEATHER,
+    filesrc: require('../registry/components/glassmorphism/weather.tsx?raw'),
+    filesArray: [
+      { name: 'weather.tsx', filesrc: require('../registry/components/glassmorphism/weather.tsx?raw') },
+      { name: 'glassmorphism.tsx', filesrc: require('../components/ui/glassmorphism.tsx?raw') },
+    ],
+    iframeSrc: 'live-components/glassmorphism-weather',
+    componentSrc: React.lazy(() => import('@/registry/components/glassmorphism/weather')),
+    tags: ['glassmorphism', 'frosted glass'],
+  },
+  {
+    category: 'glassmorphism',
+    title: 'Notification',
+    slug: 'glassmorphism/notification',
+    description: 'Notification with frosted Glassmorphism panels.',
+    href: '/components/glassmorphism',
+    componentName: COMPONENT_KEYS.GLASSMORPHISM_NOTIFICATION,
+    filesrc: require('../registry/components/glassmorphism/notification.tsx?raw'),
+    filesArray: [
+      { name: 'notification.tsx', filesrc: require('../registry/components/glassmorphism/notification.tsx?raw') },
+      { name: 'glassmorphism.tsx', filesrc: require('../components/ui/glassmorphism.tsx?raw') },
+    ],
+    iframeSrc: 'live-components/glassmorphism-notification',
+    componentSrc: React.lazy(() => import('@/registry/components/glassmorphism/notification')),
+    tags: ['glassmorphism', 'frosted glass'],
+  },
   {
     category: DOCS_CATEGORY_KEY['color-picker'],
     componentName: COMPONENT_KEYS.DEFAULT_COLOR_PICKER,
@@ -1167,7 +1272,7 @@ export const AllComponents: IAllComponents[] = [
     slug: 'swapy',
     description: 'OPACITY SWAPY component',
     filesrc: require('../registry/components/swapy/swapy-opacity.tsx?raw'),
-    iframeSrc: 'live-components/swapy-opacity',
+    iframeSrc: "live-components/opacity-swapy",
     componentSrc: React.lazy(() => import('@/registry/components/swapy/swapy-opacity')),
     tags: ['Swapy drag', 'swapy draggable', 'swapy items', 'swapy sortable', 'swapy list'],
   },
@@ -1487,7 +1592,7 @@ export const AllComponents: IAllComponents[] = [
     description: 'PHONE INPUT DEFAULT component',
     filesrc: require('../registry/components/form/phone-number/index.tsx?raw'),
     componentSrc: React.lazy(() => import('@/registry/components/form/phone-number')),
-    iframeSrc: 'live-components/phone-input',
+    iframeSrc: "live-components/phone-input-default",
     tags: ['phone-input', 'Phone Input', 'Input'],
   },
 
@@ -1500,7 +1605,7 @@ export const AllComponents: IAllComponents[] = [
     description: 'BUYME ACOFFEE component',
     filesrc: require('../registry/components/buy-me-coffee.tsx?raw'),
     componentSrc: React.lazy(() => import('@/registry/components/buy-me-coffee')),
-    iframeSrc: 'live-components/buy-me-acoffee',
+    iframeSrc: "live-components/buyme-acoffee",
     tags: ['Sponser', 'Buy me a coffee', 'co-fi', 'Buy-me-a-coffee', 'supports'],
   },
 
@@ -1553,7 +1658,7 @@ export const AllComponents: IAllComponents[] = [
     description: 'FILE UPLOAD DEFAULT - file upload component',
     filesrc: require('../registry/components/form/file-upload/index.tsx?raw'),
     componentSrc: React.lazy(() => import('@/registry/components/form/file-upload')),
-    iframeSrc: 'live-components/file-upload',
+    iframeSrc: "live-components/file-upload-default",
     tags: ['DropZone input', 'File Upload Input ', 'file-upload'],
   },
 
@@ -1565,7 +1670,7 @@ export const AllComponents: IAllComponents[] = [
     slug: 'multi-selector-default',
     description: 'MULTI SELECTOR DEFAULT - multi-selector component',
     componentSrc: React.lazy(() => import('@/registry/components/form/multiple-selector')),
-    iframeSrc: 'live-components/multi-selector',
+    iframeSrc: "live-components/multi-selector-default",
     tags: ['Multi Selector Input', 'Selector Input Tag', 'Multiple Selector Input'],
     filesArray: [
       {
@@ -1665,7 +1770,7 @@ export const AllComponents: IAllComponents[] = [
     description: 'DATETIME PICKER DEFAULT - date/time picker component',
     filesrc: require('../registry/components/form/datetime-picker/index.tsx?raw'),
     componentSrc: React.lazy(() => import('@/registry/components/form/datetime-picker')),
-    iframeSrc: 'live-components/datetime-picker',
+    iframeSrc: "live-components/datetime-picke-default",
     tags: ['date picker', 'time picker', 'date time picker', 'date-time picker', 'DateTime Picker'],
   },
 
@@ -2128,7 +2233,7 @@ export const AllComponents: IAllComponents[] = [
     filesrc: require('../registry/components/button/btn-black-shadow.tsx?raw'),
     componentSrc: React.lazy(() => import('@/registry/components/button/btn-black-shadow')),
     center: true,
-    iframeSrc: 'live-components/btn-hover12',
+    iframeSrc: "live-components/button-hover-12",
     tags: ['button', 'hover', 'active', 'button hover', 'button active'],
   },
 
@@ -2169,7 +2274,7 @@ export const AllComponents: IAllComponents[] = [
     filesrc: require('../registry/components/button/btn-rotating-gradient.tsx?raw'),
     componentSrc: React.lazy(() => import('@/registry/components/button/btn-rotating-gradient')),
     center: true,
-    iframeSrc: 'live-components/btn-rotating-bgGradient',
+    iframeSrc: "live-components/button-rotating-gradient",
     tags: ['button', 'hover', 'active', 'button hover', 'button active'],
   },
 
@@ -2240,6 +2345,7 @@ export const AllComponents: IAllComponents[] = [
   {
     category: DOCS_CATEGORY_KEY['noise'],
     componentName: COMPONENT_KEYS.NOISE_EFFECT,
+    labsLayout: 'fill',
     title: humanize(COMPONENT_KEYS.NOISE_EFFECT),
     href: '/components/noise',
     slug: 'noise',
@@ -2430,7 +2536,7 @@ export const AllComponents: IAllComponents[] = [
     description: 'VERTICAL THUMBNAIL SLIDER - carousel component',
     filesrc: require('../registry/components/carousel/verticalthumbs-slider.tsx?raw'),
     componentSrc: React.lazy(() => import('@/registry/components/carousel/verticalthumbs-slider')),
-    iframeSrc: 'live-components/verticalthumbs-slider',
+    iframeSrc: "live-components/vertical-thumbnail-slider",
     tags: ['carousel', 'vertical', 'preview-slider', 'image-carousel'],
   },
 
@@ -2445,7 +2551,7 @@ export const AllComponents: IAllComponents[] = [
     componentSrc: React.lazy(
       () => import('@/registry/components/carousel/verticalthumbs-autostart-slider')
     ),
-    iframeSrc: 'live-components/verticalthumbs-autostart-slider',
+    iframeSrc: "live-components/vertical-thumbnail-autostart-slider",
     tags: ['carousel', 'vertical', 'preview-slider', 'image-carousel'],
   },
 
@@ -2598,7 +2704,7 @@ export const AllComponents: IAllComponents[] = [
     componentSrc: React.lazy(
       () => import('@/registry/components/carousel/framer/framer-thumnbails')
     ),
-    iframeSrc: 'live-components/framer-thumnbails',
+    iframeSrc: "live-components/framer-thumbnails",
     tags: ['carousel', 'motion/react', 'animated-carousel', 'carousel-1'],
   },
 
@@ -2613,7 +2719,7 @@ export const AllComponents: IAllComponents[] = [
     componentSrc: React.lazy(
       () => import('@/registry/components/carousel/framer/framer-moveable-thumnbails')
     ),
-    iframeSrc: 'live-components/framer-moveable-thumnbails',
+    iframeSrc: "live-components/framer-moveable-thumbnails",
     tags: ['carousel', 'motion/react', 'animated-carousel', 'carousel-1'],
   },
 
@@ -2666,6 +2772,7 @@ export const AllComponents: IAllComponents[] = [
   {
     category: DOCS_CATEGORY_KEY['liquid-gradient'],
     componentName: COMPONENT_KEYS.LIQUID_GRADIENT,
+    labsLayout: 'fill',
     href: '/components/liquid-gradient',
     title: humanize(COMPONENT_KEYS.LIQUID_GRADIENT),
     slug: 'liquid-gradient',
@@ -2679,7 +2786,7 @@ export const AllComponents: IAllComponents[] = [
   {
     category: DOCS_CATEGORY_KEY['liquid-button'],
     componentName: COMPONENT_KEYS.LIQUID_BUTTON,
-    href: '/components/liquid-button',
+    href: '/components/liquid-gradient',
     title: humanize(COMPONENT_KEYS.LIQUID_BUTTON),
     slug: 'liquid-button',
     description: 'LIQUID BUTTON - liquid button component with liquid-like animations',
@@ -2856,6 +2963,7 @@ export const AllComponents: IAllComponents[] = [
   {
     category: DOCS_CATEGORY_KEY['blocks'],
     componentName: COMPONENT_KEYS.BG_BLOCKS_ONE,
+    labsLayout: 'fill',
     href: '/components/blocks',
     title: humanize(COMPONENT_KEYS.BG_BLOCKS_ONE),
     slug: 'bg-blocks-one',
@@ -2908,7 +3016,7 @@ export const AllComponents: IAllComponents[] = [
     componentSrc: React.lazy(
       () => import('@/registry/components/motion-number/number-flow-trading')
     ),
-    iframeSrc: 'live-components/motion-number-trading',
+    iframeSrc: "live-components/number-flow-trading",
   },
 
   {
@@ -2967,6 +3075,68 @@ export const AllComponents: IAllComponents[] = [
     ),
     iframeSrc: 'live-components/motion-number-upvotes',
   },
+
+  {
+    category: DOCS_CATEGORY_KEY['image-mousetrail'],
+    componentName: COMPONENT_KEYS.IMAGE_MOUSETRAIL_EXPLORER,
+    href: '/components/image-mousetrail',
+    title: 'Gooey Sticker Trail',
+    slug: 'image-mousetrail-explorer',
+    description: 'Connect clay stickers as they follow your pointer.',
+    filesArray: [
+      {
+        name: 'trail-explorer.tsx',
+        filesrc: require('../registry/components/mousetrail/trail-explorer.tsx?raw'),
+      },
+      {
+        name: 'mousetrail.tsx',
+        filesrc: require('../components/ui/mousetrail.tsx?raw'),
+      },
+      {
+        name: 'trail-stamp-effects.ts',
+        filesrc: require('../registry/components/mousetrail/trail-stamp-effects.ts?raw'),
+      },
+      {
+        name: 'trail-canvas.tsx',
+        filesrc: require('../registry/components/mousetrail/trail-canvas.tsx?raw'),
+      },
+      {
+        name: 'trail-canvas-draw.ts',
+        filesrc: require('../registry/components/mousetrail/trail-canvas-draw.ts?raw'),
+      },
+    ],
+    tags: ['mouse-trail', 'image-trail', 'motion-trail', 'canvas', 'gooey'],
+    componentSrc: React.lazy(() =>
+      import('@/registry/components/mousetrail/trail-explorer').then((module) => ({
+        default: module.LocalImageTrailPreview,
+      }))
+    ),
+    iframeSrc: 'live-components/image-mousetrail-explorer',
+  },
+
+  ...imageTrailPreviews.map(({ variant, name, title }) => {
+    const slug = `image-mousetrail-${name}`;
+    return {
+      category: DOCS_CATEGORY_KEY['image-mousetrail'],
+      componentName: slug,
+      href: '/components/image-mousetrail',
+      title,
+      slug,
+      description: `${title} pointer animation for React.`,
+      tags: ['mouse-trail', 'image-trail', 'animation'],
+      filesrc: `import ImageTrailPreview from '@/components/trail-explorer/trail-explorer';
+
+export default function Example() {
+  return <ImageTrailPreview variant='${variant}' />;
+}`,
+      componentSrc: React.lazy(() =>
+        import('@/registry/components/mousetrail/trail-explorer').then(({ LocalImageTrailPreview }) => ({
+          default: () => React.createElement(LocalImageTrailPreview, { variant }),
+        }))
+      ),
+      iframeSrc: `live-components/${slug}`,
+    };
+  }),
 
   {
     category: DOCS_CATEGORY_KEY['image-mousetrail'],
@@ -3340,7 +3510,7 @@ export const AllComponents: IAllComponents[] = [
   {
     category: DOCS_CATEGORY_KEY['scroll-text-marquee'],
     componentName: COMPONENT_KEYS.SCROLL_TEXT_MARQUEE_UNIDIRECTIONAL,
-    href: '/components/scroll-text-marquee-unidirectional',
+    href: '/components/scroll-text-marquee',
     title: humanize(COMPONENT_KEYS.SCROLL_TEXT_MARQUEE_UNIDIRECTIONAL),
     slug: 'scroll-text-marquee-unidirectional',
     description: 'SCROLL TEXT MARQUEE UNIDIRECTIONAL component made with motion',
@@ -3348,14 +3518,14 @@ export const AllComponents: IAllComponents[] = [
     componentSrc: React.lazy(
       () => import('@/registry/components/text-animation/text-marque/animationone')
     ),
-    iframeSrc: 'live-components/scroll-text-marquee',
+    iframeSrc: "live-components/scroll-text-marquee-unidirectional",
     tags: ['marquee', 'text', 'animation'],
   },
 
   {
     category: DOCS_CATEGORY_KEY['scroll-text-marquee'],
     componentName: COMPONENT_KEYS.SCROLL_TEXT_MARQUEE_BIDIRECTIONAL,
-    href: '/components/scroll-text-marquee-bidirectional',
+    href: '/components/scroll-text-marquee',
     title: humanize(COMPONENT_KEYS.SCROLL_TEXT_MARQUEE_BIDIRECTIONAL),
     slug: 'scroll-text-marquee-bidirectional',
     description: 'SCROLL TEXT MARQUEE BIDIRECTIONAL component made with motion',
@@ -3363,7 +3533,7 @@ export const AllComponents: IAllComponents[] = [
     componentSrc: React.lazy(
       () => import('@/registry/components/text-animation/text-marque/animationtwo')
     ),
-    iframeSrc: 'live-components/scroll-text-marquee2',
+    iframeSrc: "live-components/scroll-text-marquee-bidirectional",
     tags: ['marquee', 'text', 'animation'],
   },
 
@@ -3411,7 +3581,7 @@ export const AllComponents: IAllComponents[] = [
   {
     category: DOCS_CATEGORY_KEY['grid'],
     componentName: COMPONENT_KEYS.NORMALGRID,
-    href: '/components/normal-grid',
+    href: '/components/grid',
     title: humanize(COMPONENT_KEYS.NORMALGRID),
     slug: 'normalgrid',
     description: 'NORMALGRID - grid component',
@@ -3424,7 +3594,7 @@ export const AllComponents: IAllComponents[] = [
   {
     category: DOCS_CATEGORY_KEY['grid'],
     componentName: COMPONENT_KEYS.BOXGRID,
-    href: '/components/box-grid',
+    href: '/components/grid',
     title: humanize(COMPONENT_KEYS.BOXGRID),
     slug: 'boxgrid',
     description: 'BOXGRID - grid component',
@@ -3437,7 +3607,7 @@ export const AllComponents: IAllComponents[] = [
   {
     category: DOCS_CATEGORY_KEY['grid'],
     componentName: COMPONENT_KEYS.CONDITIONGRID,
-    href: '/components/condition-grid',
+    href: '/components/grid',
     title: humanize(COMPONENT_KEYS.CONDITIONGRID),
     slug: 'conditiongrid',
     description: 'CONDITIONGRID - grid component',
@@ -3450,7 +3620,7 @@ export const AllComponents: IAllComponents[] = [
   {
     category: DOCS_CATEGORY_KEY['grid'],
     componentName: COMPONENT_KEYS.UNSPLASHGRID,
-    href: '/components/unsplash-grid',
+    href: '/components/grid',
     title: humanize(COMPONENT_KEYS.UNSPLASHGRID),
     slug: 'unsplashgrid',
     description: 'UNSPLASHGRID - grid component',
@@ -3463,7 +3633,7 @@ export const AllComponents: IAllComponents[] = [
   {
     category: DOCS_CATEGORY_KEY['marquee'],
     componentName: COMPONENT_KEYS.DEFAULT_MARQUEE,
-    href: '/components/default-marquee',
+    href: '/components/marquee',
     title: humanize(COMPONENT_KEYS.DEFAULT_MARQUEE),
     slug: 'default-marquee',
     description: 'DEFAULT MARQUEE - marquee component',
@@ -3476,13 +3646,13 @@ export const AllComponents: IAllComponents[] = [
   {
     category: DOCS_CATEGORY_KEY['marquee'],
     componentName: COMPONENT_KEYS.VERTICLE_MARQUEE,
-    href: '/components/verticle-marquee',
+    href: '/components/marquee',
     title: humanize(COMPONENT_KEYS.VERTICLE_MARQUEE),
     slug: 'verticle-marquee',
     description: 'VERTICLE MARQUEE - marquee component',
     filesrc: require('../registry/components/marquee/verticle-marquee.tsx?raw'),
     componentSrc: React.lazy(() => import('@/registry/components/marquee/verticle-marquee')),
-    iframeSrc: 'live-components/verticl-emarquee',
+    iframeSrc: "live-components/verticle-marquee",
     tags: ['vertical', 'marquee', 'animation'],
   },
 
@@ -3502,7 +3672,7 @@ export const AllComponents: IAllComponents[] = [
   {
     category: DOCS_CATEGORY_KEY['marquee'],
     componentName: COMPONENT_KEYS.MARQUEE_3D,
-    href: '/components/marquee-3d',
+    href: '/components/marquee',
     title: humanize(COMPONENT_KEYS.MARQUEE_3D),
     slug: 'marquee-3d',
     description: 'MARQUEE 3D - marquee component',
@@ -3592,7 +3762,7 @@ export const AllComponents: IAllComponents[] = [
     componentSrc: React.lazy(
       () => import('@/registry/components/clip-path/creative-image-masking')
     ),
-    iframeSrc: 'live-components/hexagon2-videomasking',
+    iframeSrc: "live-components/creative-imagemasking",
     tags: ['image-masking', 'creative', 'masking'],
   },
 

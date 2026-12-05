@@ -16,7 +16,8 @@ import {
 import { useTheme } from 'next-themes';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { isCurrentSection, NavigationIcon } from './navigation-icon';
 
 export const basePath = [
   {
@@ -44,6 +45,12 @@ export const basePath = [
     tags: ['mcp', 'mcp', 'mcp', 'mcp'],
   },
   {
+    href: '/blog',
+    name: 'Blog',
+    icon: <PenTool />,
+    tags: ['blog', 'articles', 'tutorials', 'guides'],
+  },
+  {
     href: '/changelog',
     name: 'Changelog',
     icon: <PenTool />,
@@ -63,8 +70,9 @@ function DocsSidebar() {
   const { addVisitedPage } = useRecentPagesStore();
   return (
     <>
-      <aside className='h-full lg:block hidden'>
+      <aside aria-label='Documentation sidebar' className='h-full lg:block hidden'>
         <div className='h-full w-full'>
+          <nav aria-label='Documentation navigation'>
           <ScrollArea className='h-[calc(100vh-6em)] px-3'>
             <ul className='pb-1 pt-12'>
               {basePath?.map((link) => (
@@ -72,19 +80,15 @@ function DocsSidebar() {
                   <Link
                     href={link.href}
                     onClick={() => addVisitedPage(link.href, link.name)}
-                    className={`flex gap-2 group font-medium items-center py-1 transition-all ${
-                      link.href === pathname
-                        ? 'active-nav'
+                    aria-current={link.href === pathname ? 'page' : undefined}
+                    data-active={isCurrentSection(pathname, link.href) ? true : undefined}
+                    className={`group flex items-center gap-2 py-1 font-medium transition-colors ${
+                      isCurrentSection(pathname, link.href)
+                        ? 'text-foreground font-semibold'
                         : 'text-muted-foreground hover:text-foreground'
                     }`}
                   >
-                    {React.cloneElement(link?.icon, {
-                      className: `${
-                        link.href === pathname
-                          ? 'bg-primary text-primary-foreground'
-                          : 'bg-secondary text-secondary-foreground group-hover:bg-primary group-hover:text-primary-foreground'
-                      } h-7 w-7 border transition-all rounded-md p-1`,
-                    })}
+                    <NavigationIcon>{link.icon}</NavigationIcon>
                     {link.name}
                   </Link>
                 </li>
@@ -146,6 +150,7 @@ function DocsSidebar() {
               ))}
             </div>
           </ScrollArea>
+          </nav>
         </div>
       </aside>
     </>
@@ -204,7 +209,7 @@ export const ItemsWithName = ({
                   />
                 </button>
               </TooltipTrigger>
-              <TooltipContent className='bg-card text-primary border 2xl:text-base text-sm rounded-md px-2 py-1 -translate-y-1'>
+              <TooltipContent className='bg-card text-card-foreground border 2xl:text-base text-sm rounded-md px-2 py-1 -translate-y-1'>
                 <p className='capitalize'>
                   {expandedItems ? 'Collapse' : 'Expand'}
                 </p>
@@ -216,7 +221,7 @@ export const ItemsWithName = ({
 
       <ul className='relative'>
         {/* {!expandedItems && showExpandButton && (
-          <div className='absolute w-full bottom-0 left-0 h-7 bg-linear-to-t dark:from-neutral-950 from-zinc-50 from-20%' />
+          <div className='absolute w-full bottom-0 left-0 h-7 bg-linear-to-t from-background pointer-events-none from-20%' />
         )} */}
         {itemsToShow.map((link, index) => (
           <li
@@ -234,7 +239,7 @@ export const ItemsWithName = ({
               {link.name}
             </Link>
             {link?.updated && (
-              <span className='2xl:text-xs italic text-[0.74em]  text-blue-500'>(Updated)</span>
+              <span className='2xl:text-xs italic text-[0.74em]  text-muted-foreground'>(Updated)</span>
             )}
             {link?.new && <span className='2xl:text-xs text-[0.74em] text-green-500'>(New)</span>}
           </li>

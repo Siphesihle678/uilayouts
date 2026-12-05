@@ -4,6 +4,167 @@
   "homepage": "https://www.ui-layouts.com",
   "items": [
     {
+      "name": "iphone-duo-demo",
+      "type": "registry:component",
+      "title": "Scroll-controlled Duo",
+      "description": "A folding iPhone Duo with the original wallpaper, projected screen content, and progressive blur.",
+      "dependencies": [
+        "three@0.186.0",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "devDependencies": [
+        "@types/three@0.183.1"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "./components/ui/iphone-duo.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "./public/iphone-duo/NOTICE.txt",
+          "type": "registry:file",
+          "target": "public/iphone-duo/NOTICE.txt"
+        },
+        {
+          "path": "./scripts/prepare-iphone-duo-assets.py",
+          "type": "registry:file",
+          "target": "scripts/prepare-iphone-duo-assets.py"
+        },
+        {
+          "path": "./registry/components/iphone-duo/iphone-duo-demo.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "./public/iphone-duo/posters/wallpaper-open.svg",
+          "type": "registry:file",
+          "target": "public/iphone-duo/posters/wallpaper-open.svg"
+        },
+        {
+          "path": "./public/iphone-duo/posters/wallpaper-closed.svg",
+          "type": "registry:file",
+          "target": "public/iphone-duo/posters/wallpaper-closed.svg"
+        },
+        {
+          "path": "./public/iphone-duo/posters/launcher-open.svg",
+          "type": "registry:file",
+          "target": "public/iphone-duo/posters/launcher-open.svg"
+        },
+        {
+          "path": "./public/iphone-duo/posters/launcher-closed.svg",
+          "type": "registry:file",
+          "target": "public/iphone-duo/posters/launcher-closed.svg"
+        }
+      ]
+    },
+    {
+      "name": "iphone-duo-slider",
+      "type": "registry:component",
+      "title": "Slider-controlled Duo",
+      "description": "A folding iPhone Duo with the original wallpaper, projected screen content, and progressive blur.",
+      "dependencies": [
+        "three@0.186.0",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "devDependencies": [
+        "@types/three@0.183.1"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "./components/ui/iphone-duo.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "./public/iphone-duo/NOTICE.txt",
+          "type": "registry:file",
+          "target": "public/iphone-duo/NOTICE.txt"
+        },
+        {
+          "path": "./scripts/prepare-iphone-duo-assets.py",
+          "type": "registry:file",
+          "target": "scripts/prepare-iphone-duo-assets.py"
+        },
+        {
+          "path": "./registry/components/iphone-duo/iphone-duo-slider.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "./public/iphone-duo/posters/wallpaper-open.svg",
+          "type": "registry:file",
+          "target": "public/iphone-duo/posters/wallpaper-open.svg"
+        },
+        {
+          "path": "./public/iphone-duo/posters/wallpaper-closed.svg",
+          "type": "registry:file",
+          "target": "public/iphone-duo/posters/wallpaper-closed.svg"
+        },
+        {
+          "path": "./public/iphone-duo/posters/launcher-open.svg",
+          "type": "registry:file",
+          "target": "public/iphone-duo/posters/launcher-open.svg"
+        },
+        {
+          "path": "./public/iphone-duo/posters/launcher-closed.svg",
+          "type": "registry:file",
+          "target": "public/iphone-duo/posters/launcher-closed.svg"
+        }
+      ]
+    },
+    {
+      "name": "iphone-duo",
+      "type": "registry:component",
+      "title": "iPhone Duo",
+      "description": "A folding iPhone Duo with the original wallpaper, projected screen content, and progressive blur.",
+      "dependencies": [
+        "three@0.186.0",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "devDependencies": [
+        "@types/three@0.183.1"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "./components/ui/iphone-duo.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "./public/iphone-duo/NOTICE.txt",
+          "type": "registry:file",
+          "target": "public/iphone-duo/NOTICE.txt"
+        },
+        {
+          "path": "./scripts/prepare-iphone-duo-assets.py",
+          "type": "registry:file",
+          "target": "scripts/prepare-iphone-duo-assets.py"
+        },
+        {
+          "path": "./public/iphone-duo/posters/wallpaper-open.svg",
+          "type": "registry:file",
+          "target": "public/iphone-duo/posters/wallpaper-open.svg"
+        },
+        {
+          "path": "./public/iphone-duo/posters/wallpaper-closed.svg",
+          "type": "registry:file",
+          "target": "public/iphone-duo/posters/wallpaper-closed.svg"
+        },
+        {
+          "path": "./public/iphone-duo/posters/launcher-open.svg",
+          "type": "registry:file",
+          "target": "public/iphone-duo/posters/launcher-open.svg"
+        },
+        {
+          "path": "./public/iphone-duo/posters/launcher-closed.svg",
+          "type": "registry:file",
+          "target": "public/iphone-duo/posters/launcher-closed.svg"
+        }
+      ]
+    },
+    {
       "name": "btn-bg-shine",
       "type": "registry:component",
       "devDependencies": [],
@@ -1492,7 +1653,7 @@
       "name": "mousetrail",
       "type": "registry:component",
       "devDependencies": [],
-      "dependencies": [],
+      "dependencies": ["tailwind-merge"],
       "registryDependencies": [],
       "files": [
         {
@@ -1505,7 +1666,7 @@
       "name": "image-mousetrail-default",
       "type": "registry:component",
       "devDependencies": [],
-      "dependencies": [],
+      "dependencies": ["tailwind-merge"],
       "registryDependencies": [],
       "files": [
         {
@@ -1522,7 +1683,7 @@
       "name": "image-mousetrail-small",
       "type": "registry:component",
       "devDependencies": [],
-      "dependencies": [],
+      "dependencies": ["tailwind-merge"],
       "registryDependencies": [],
       "files": [
         {
@@ -1539,7 +1700,7 @@
       "name": "image-mousetrail-disappear",
       "type": "registry:component",
       "devDependencies": [],
-      "dependencies": [],
+      "dependencies": ["tailwind-merge"],
       "registryDependencies": [],
       "files": [
         {
@@ -1556,9 +1717,17 @@
       "name": "image-mousetrail-without-component",
       "type": "registry:component",
       "devDependencies": [],
-      "dependencies": [],
+      "dependencies": ["tailwind-merge"],
       "registryDependencies": [],
       "files": [
+        {
+          "path": "./components/ui/mousetrail.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "./registry/components/mousetrail/default-mousetrail.tsx",
+          "type": "registry:component"
+        },
         {
           "path": "./registry/components/mousetrail/without-component-mousetrail.tsx",
           "type": "registry:component"
@@ -1902,80 +2071,215 @@
     {
       "name": "liquid-glass",
       "type": "registry:component",
+      "title": "Liquid Glass",
+      "description": "A glass surface that bends the image behind its rounded edges.",
+      "dependencies": [
+        "motion"
+      ],
       "devDependencies": [],
-      "dependencies": ["motion"],
       "registryDependencies": [],
       "files": [
         {
           "path": "./components/ui/liquid-glass.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "liquid-glass-logo-lens",
+      "type": "registry:component",
+      "title": "Liquid Glass logo lens",
+      "description": "Drag a clear circular lens across the UI Layouts wordmark.",
+      "dependencies": [
+        "motion"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "./components/ui/liquid-glass.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "./registry/components/liquid-glass/logo-lens.tsx",
           "type": "registry:component"
         }
       ]
     },
     {
-      "name": "liquid-glass-weather",
+      "name": "liquid-glass-tide-card",
       "type": "registry:component",
+      "title": "Liquid Glass tide card",
+      "description": "Move a refractive tide card across a photograph of water.",
+      "dependencies": [
+        "motion"
+      ],
       "devDependencies": [],
-      "dependencies": ["motion"],
       "registryDependencies": [],
       "files": [
         {
-          "path": "./registry/components/liquid-glass/weather-liquid.tsx",
-          "type": "registry:component"
+          "path": "./components/ui/liquid-glass.tsx",
+          "type": "registry:ui"
         },
         {
-          "path": "./components/ui/liquid-glass.tsx",
+          "path": "./registry/components/liquid-glass/tide-card.tsx",
           "type": "registry:component"
         }
       ]
     },
     {
-      "name": "liquid-glass-mobile-icons",
+      "name": "liquid-glass-landscape-icons",
       "type": "registry:component",
+      "title": "Liquid Glass landscape icons",
+      "description": "Drag two glass icons across a landscape and release them to spring back.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
       "devDependencies": [],
-      "dependencies": ["motion"],
       "registryDependencies": [],
       "files": [
         {
-          "path": "./registry/components/liquid-glass/mobile-icons-liquid.tsx",
-          "type": "registry:component"
+          "path": "./components/ui/liquid-glass.tsx",
+          "type": "registry:ui"
         },
         {
-          "path": "./components/ui/liquid-glass.tsx",
+          "path": "./registry/components/liquid-glass/landscape-icons.tsx",
           "type": "registry:component"
         }
       ]
     },
     {
-      "name": "liquid-glass-notification",
+      "name": "liquid-glass-photo-controls",
       "type": "registry:component",
+      "title": "Liquid Glass photo controls",
+      "description": "Navigate a three-photo gallery with a refractive glass pager.",
+      "dependencies": [
+        "motion"
+      ],
       "devDependencies": [],
-      "dependencies": ["motion"],
       "registryDependencies": [],
       "files": [
         {
-          "path": "./registry/components/liquid-glass/notification.tsx",
-          "type": "registry:component"
+          "path": "./components/ui/liquid-glass.tsx",
+          "type": "registry:ui"
         },
         {
-          "path": "./components/ui/liquid-glass.tsx",
+          "path": "./registry/components/liquid-glass/photo-controls.tsx",
           "type": "registry:component"
         }
       ]
     },
     {
-      "name": "liquid-glass-sidebar-menu",
+      "name": "glassmorphism",
       "type": "registry:component",
+      "title": "Glassmorphism",
+      "description": "A frosted glass panel with adjustable blur, highlights, drag and expansion.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge"
+      ],
       "devDependencies": [],
-      "dependencies": ["motion"],
       "registryDependencies": [],
       "files": [
         {
-          "path": "./registry/components/liquid-glass/sidebar-menu.tsx",
-          "type": "registry:component"
+          "path": "./components/ui/glassmorphism.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "glassmorphism-sidebar-menu",
+      "type": "registry:component",
+      "title": "Glassmorphism sidebar menu",
+      "description": "A navigation sidebar inside a frosted glass panel.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge",
+        "lucide-react"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "./components/ui/glassmorphism.tsx",
+          "type": "registry:ui"
         },
         {
-          "path": "./components/ui/liquid-glass.tsx",
+          "path": "./registry/components/glassmorphism/sidebar-menu.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "glassmorphism-weather",
+      "type": "registry:component",
+      "title": "Glassmorphism weather",
+      "description": "A weather forecast in a translucent glass card.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge",
+        "lucide-react"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "./components/ui/glassmorphism.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "./registry/components/glassmorphism/weather.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "glassmorphism-mobile-icons",
+      "type": "registry:component",
+      "title": "Glassmorphism mobile icons",
+      "description": "A collection of mobile controls set in frosted glass.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge",
+        "lucide-react"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "./components/ui/glassmorphism.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "./registry/components/glassmorphism/mobile-icons.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "glassmorphism-notification",
+      "type": "registry:component",
+      "title": "Glassmorphism notification",
+      "description": "A notification with a thumbnail and expandable frosted surface.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "./components/ui/glassmorphism.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "./registry/components/glassmorphism/notification.tsx",
           "type": "registry:component"
         }
       ]
@@ -3129,6 +3433,10 @@
         {
           "path": "./registry/components/bg-blocks/blocksone.tsx",
           "type": "registry:component"
+        },
+        {
+          "path": "./components/ui/blocks.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -5243,6 +5551,41 @@
         {
           "path": "./components/ui/magnified-doc.tsx",
           "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "image-mousetrail-explorer",
+      "type": "registry:component",
+      "title": "Image Trail Previews",
+      "description": "Use seven standalone pointer-driven image trails with React and Canvas.",
+      "dependencies": ["tailwind-merge"],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "./components/ui/mousetrail.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "./registry/components/mousetrail/trail-explorer.tsx",
+          "type": "registry:component",
+          "target": "components/trail-explorer/trail-explorer.tsx"
+        },
+        {
+          "path": "./registry/components/mousetrail/trail-stamp-effects.ts",
+          "type": "registry:component",
+          "target": "components/trail-explorer/trail-stamp-effects.ts"
+        },
+        {
+          "path": "./registry/components/mousetrail/trail-canvas.tsx",
+          "type": "registry:component",
+          "target": "components/trail-explorer/trail-canvas.tsx"
+        },
+        {
+          "path": "./registry/components/mousetrail/trail-canvas-draw.ts",
+          "type": "registry:component",
+          "target": "components/trail-explorer/trail-canvas-draw.ts"
         }
       ]
     }

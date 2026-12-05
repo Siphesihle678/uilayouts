@@ -19,7 +19,7 @@ export const sectionData = [
   {
     id: 'experience-section',
     name: 'Experience Section',
-    url: '/experience',
+    url: '/blocks/experience',
     blocks: 8,
     des: 'Beautiful experience layouts to start your landing page.',
     imgSrc:
@@ -109,7 +109,7 @@ function Others1() {
     },
   };
   return (
-    <main ref={timelineRef}>
+    <div ref={timelineRef}>
       <TimelineAnimation
         as='header'
         animationNum={1}
@@ -169,7 +169,7 @@ function Others1() {
               </svg>
             </a>
             <a
-              href='http://github.com/naymurdev/uilayout'
+              href='https://github.com/ui-layouts/uilayouts'
               target='_blank'
               className='dark:bg-black/20 bg-white/20 border dark:border-black/20 border-white/20 w-12 rounded-md h-11 shrink-0 grid place-content-center'
               rel='noreferrer'
@@ -207,7 +207,7 @@ function Others1() {
               <div className='absolute bottom-0 left-0 right-0 top-0 z-10 w-full h-full bg-[repeating-linear-gradient(135deg,#475aff33_0px_1px,transparent_1px_15px)] mask-[radial-gradient(ellipse_50%_135%_at_93%_0%,#000_55%,transparent_100%)]'></div>
               <div className='space-y-2 rounded-md text-foreground'>
                 <span className='text-sm text-muted-foreground'>blocks/FAQs</span>
-                <h1
+                <h2
                   className={cn(
                     'mb-0 flex scroll-m-20 not-prose items-center lg:text-3xl text-2xl gap-2 font-medium tracking-tight'
                   )}
@@ -216,7 +216,7 @@ function Others1() {
                     <Component />
                   </div>
                   FAQs
-                </h1>
+                </h2>
                 <p className='sm:text-sm text-xs text-primary/70'>
                   Beautiful FAQ layouts to start your landing page.
                 </p>
@@ -253,7 +253,7 @@ function Others1() {
                   timelineRef={timelineRef}
                   customVariants={revealVariants}
                   key={block.id}
-                  href={`https://pro.ui-layouts.com/${block.url}`}
+                  href={`https://pro.ui-layouts.com${block.url}`}
                   className='relative group no-underline  bg-card sm:p-4 p-2 rounded-lg border border-border'
                 >
                   <Image
@@ -272,7 +272,7 @@ function Others1() {
           </section>
         </div>
       </div>
-    </main>
+    </div>
   );
 }
 

@@ -1,4 +1,6 @@
 export const DOCS_CATEGORY_GROUP = {
+  AppleUI: 'Apple UI',
+  VisualEffects: 'Visual Effects',
   Layout: 'Layout',
   Navigation: 'Navigation',
   Disclosure: 'Disclosure',
@@ -7,14 +9,15 @@ export const DOCS_CATEGORY_GROUP = {
   DataDisplay: 'Cards & Highlights',
   MediaGalleries: 'Media & Galleries',
   AnimationMotion: 'Animation & Motion',
-  VisualEffects: 'Visual Effects',
   Visual3D: '3D & Visuals',
   Code: 'Code',
   Utilities: 'Utilities',
 } as const;
 
 export const DOCS_CATEGORY_KEY = {
+  'iphone-duo': 'iphone-duo',
   'liquid-glass': 'liquid-glass',
+  glassmorphism: 'glassmorphism',
   'color-picker': 'color-picker',
   buttons: 'buttons',
   noise: 'noise',
@@ -92,12 +95,14 @@ export const DOCS_CATEGORY_KEY = {
 } as const;
 
 export const COMPONENT_KEYS = {
+  IPHONE_DUO_DEMO: 'iphone-duo-demo',
+  IPHONE_DUO_SLIDER: 'iphone-duo-slider',
   // Default category
   MAC_GENIE: 'mac-genie',
-  LIQUID_GLASS_SIDEBAR_MENU: 'liquid-glass-sidebar-menu',
-  LIQUID_GLASS_MOBILE_ICONS: 'liquid-glass-mobile-icons',
-  LIQUID_GLASS_WEATHER: 'liquid-glass-weather',
-  LIQUID_GLASS_NOTIFICATION: 'liquid-glass-notification',
+  GLASSMORPHISM_SIDEBAR_MENU: 'glassmorphism-sidebar-menu',
+  GLASSMORPHISM_MOBILE_ICONS: 'glassmorphism-mobile-icons',
+  GLASSMORPHISM_WEATHER: 'glassmorphism-weather',
+  GLASSMORPHISM_NOTIFICATION: 'glassmorphism-notification',
   DRAG_ITEMS: 'drag-items',
   CARD_GLOBE_DEFAULT: 'card-globe-default',
   CARD_GLOBE_WHITE: 'card-globe-white',
@@ -224,6 +229,7 @@ export const COMPONENT_KEYS = {
   NUMBER_FLOW_TRADING: 'number-flow-trading',
   MOTION_NUMBER_SLIDER: 'motion-number-slider',
   MOTION_NUMBER_UPVOTES: 'motion-number-upvotes',
+  IMAGE_MOUSETRAIL_EXPLORER: 'image-mousetrail-explorer',
   IMAGE_MOUSETRAIL_DEFAULT: 'image-mousetrail-default',
   IMAGE_MOUSETRAIL_SMALL: 'image-mousetrail-small',
   IMAGE_MOUSETRAIL_DISAPPEAR: 'image-mousetrail-disappear',

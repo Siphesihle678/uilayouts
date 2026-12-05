@@ -24,6 +24,7 @@ export async function getDocBySlug(slug: string) {
     slug: realSlug,
     frontmatter: data,
     content: mdxContent,
+    source: content,
     toc,
   };
 }
@@ -34,7 +35,7 @@ export async function getAllDocs() {
   return docs.filter((doc): doc is NonNullable<typeof doc> => doc !== null);
 }
 
-function getAllDocSlugs() {
+export function getAllDocSlugs() {
   const files = getAllFiles(docsDirectory);
   return files.map((file) => file.replace(/\.mdx$/, ''));
 }
@@ -47,7 +48,7 @@ function getAllFiles(dir: string): string[] {
     if (file.isDirectory()) {
       filePaths = [...filePaths, ...getAllFiles(path.join(dir, file.name))];
     } else if (file.name.endsWith('.mdx')) {
-      filePaths.push(path.join(dir, file.name).replace(docsDirectory + '/', ''));
+      filePaths.push(path.relative(docsDirectory, path.join(dir, file.name)).split(path.sep).join('/'));
     }
   }
 

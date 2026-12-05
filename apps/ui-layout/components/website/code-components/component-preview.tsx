@@ -1,6 +1,7 @@
 'use client';
 import { getComponentPreview } from '@/lib/component-projections';
 import { cn } from '@/lib/utils';
+import { getPreviewUrl } from '@/lib/preview-url';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@radix-ui/react-tooltip';
 import { Check, Copy, Expand, Monitor, RotateCw, Smartphone, Tablet } from 'lucide-react';
 import React, { Suspense, useEffect, useMemo, useRef, useState } from 'react';
@@ -14,7 +15,7 @@ type ComponentPreviewProps = {
   responsive?: boolean;
   isFitheight?: boolean;
   isFit?: boolean;
-  jsonName?: string;
+  registryItemUrl?: string | null;
   hideDeviceOpt?: boolean;
   previewComp?: boolean;
   isNotCopy?: boolean;
@@ -31,7 +32,7 @@ export default function ComponentPreview({
   componentName,
   responsive,
   isFitheight,
-  jsonName,
+  registryItemUrl,
   isNotCopy,
   hideDeviceOpt,
   isFit,
@@ -44,6 +45,7 @@ export default function ComponentPreview({
   const [mode, setMode] = useState<'desktop' | 'tablet' | 'mobile'>('desktop');
 
   const ComponentPreview = getComponentPreview(componentName || '');
+  const previewUrl = getPreviewUrl(iframeSrc, iframeComponent);
 
   const handleReTrigger = () => {
     if (hasReTrigger) {
@@ -71,7 +73,7 @@ export default function ComponentPreview({
                   <Tooltip delayDuration={200}>
                     <TooltipTrigger
                       className={`rounded-md p-1 ${
-                        mode === 'desktop' ? 'bg-primary text-primary-foreground' : ''
+                        mode === 'desktop' ? 'bg-muted text-muted-foreground' : ''
                       }`}
                       onClick={() => {
                         setMode('desktop');
@@ -80,7 +82,7 @@ export default function ComponentPreview({
                     >
                       <Monitor className='h-5 w-5' />
                     </TooltipTrigger>
-                    <TooltipContent className='bg-secondary text-primary border px-2 py-1 rounded-md -translate-y-1'>
+                    <TooltipContent className='bg-secondary text-secondary-foreground border px-2 py-1 rounded-md -translate-y-1'>
                       <p className='capitalize'>Desktop</p>
                     </TooltipContent>
                   </Tooltip>
@@ -90,7 +92,7 @@ export default function ComponentPreview({
                   <Tooltip delayDuration={200}>
                     <TooltipTrigger
                       className={`rounded-md p-1 ${
-                        mode === 'tablet' ? 'bg-primary text-primary-foreground' : ''
+                        mode === 'tablet' ? 'bg-muted text-muted-foreground' : ''
                       }`}
                       onClick={() => {
                         setMode('tablet');
@@ -100,7 +102,7 @@ export default function ComponentPreview({
                     >
                       <Tablet className='h-5 w-5' />
                     </TooltipTrigger>
-                    <TooltipContent className='bg-secondary text-primary border px-2 py-1 rounded-md -translate-y-1'>
+                    <TooltipContent className='bg-secondary text-secondary-foreground border px-2 py-1 rounded-md -translate-y-1'>
                       <p className='capitalize'>Tab</p>
                     </TooltipContent>
                   </Tooltip>
@@ -110,7 +112,7 @@ export default function ComponentPreview({
                   <Tooltip delayDuration={200}>
                     <TooltipTrigger
                       className={`rounded-md p-1 ${
-                        mode === 'mobile' ? 'bg-primary text-primary-foreground' : ''
+                        mode === 'mobile' ? 'bg-muted text-muted-foreground' : ''
                       }`}
                       onClick={() => {
                         setMode('mobile');
@@ -119,7 +121,7 @@ export default function ComponentPreview({
                     >
                       <Smartphone className='h-4 w-4' />
                     </TooltipTrigger>
-                    <TooltipContent className='bg-secondary text-primary border px-2 py-1 rounded-md -translate-y-1'>
+                    <TooltipContent className='bg-secondary text-secondary-foreground border px-2 py-1 rounded-md -translate-y-1'>
                       <p className='capitalize'>Mobile</p>
                     </TooltipContent>
                   </Tooltip>
@@ -160,15 +162,15 @@ export default function ComponentPreview({
               >
                 <RotateCw className='h-5 w-5 group-hover:rotate-180 transition-transform' />
               </TooltipTrigger>
-              <TooltipContent className='bg-secondary text-primary border rounded-md px-2 py-1 -translate-y-1'>
+              <TooltipContent className='bg-secondary text-secondary-foreground border rounded-md px-2 py-1 -translate-y-1'>
                 <p className='capitalize '>Reload</p>
               </TooltipContent>
             </Tooltip>
           </TooltipProvider>
         )}
-        {jsonName && (
+        {registryItemUrl && (
           <a
-            href={`https://v0.dev/chat/api/open?url=https://ui-layouts.com/r/${jsonName}`}
+            href={`https://v0.dev/chat/api/open?url=${encodeURIComponent(registryItemUrl)}`}
             target='_blank'
             rel='noreferrer'
             data-slot='button'
@@ -198,7 +200,7 @@ export default function ComponentPreview({
             {iframeComponent ? (
               <>
                 <a
-                  href={`${process.env.NEXT_PUBLIC_ANIMATION_URL}/${iframeComponent}`}
+                  href={previewUrl}
                   target='_blank'
                   className='relative flex cursor-pointer  items-center  gap-1 rounded-lg border bg-card text-secondary-foreground p-1 px-2.5'
                   rel='noreferrer noopener'
@@ -213,7 +215,7 @@ export default function ComponentPreview({
         )}
       </div>
 
-      {responsive ? (
+      {responsive && previewUrl ? (
         <>
           {iframeComponent ? (
             <>
@@ -225,7 +227,7 @@ export default function ComponentPreview({
               >
                 <div className='h-full not-prose mx-auto' style={{ width: width }}>
                   <iframe
-                    src={`${process.env.NEXT_PUBLIC_ANIMATION_URL}/${iframeComponent}`}
+                    src={previewUrl}
                     className='h-full w-full'
                     style={{ maxWidth: '100%' }}
                     loading='lazy'
@@ -247,7 +249,7 @@ export default function ComponentPreview({
               <div className='h-full not-prose mx-auto' style={{ width: width }}>
                 <>
                   <iframe
-                    src={`${process.env.NEXT_PUBLIC_CLIENT_URL}/${iframeSrc}`}
+                    src={previewUrl}
                     className='h-full w-full'
                     style={{ maxWidth: '100%' }}
                     loading='lazy'
